@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller 1 · Asistente de Normativa UNMDP | Universidad Nacional de Mar del Plata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --unmdp-navy: #003366;
+      --unmdp-blue: #005596;
+      --unmdp-sky: #0082CA;
+      --unmdp-light-blue: #EBF4FA;
+      --unmdp-gold: #D99B26;
+      --unmdp-slate: #1E293B;
+      --unmdp-gray: #475569;
+      --unmdp-muted: #64748B;
+      --unmdp-border: #CBD5E1;
+      --unmdp-bg: #F8FAFC;
+      --white: #FFFFFF;
+      --success: #0D9488;
+      --warning: #D97706;
+      --danger: #DC2626;
+      --shadow-sm: 0 1px 3px rgba(0, 51, 102, 0.08);
+      --shadow-md: 0 4px 16px rgba(0, 51, 102, 0.10);
+      --shadow-lg: 0 10px 28px rgba(0, 51, 102, 0.14);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--unmdp-bg);
+      color: var(--unmdp-slate);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Institutional Strip */
+    .top-strip {
+      background-color: var(--unmdp-navy);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.78rem;
+      padding: 6px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .top-strip-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .top-strip a {
+      color: #BAE6FD;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .top-strip a:hover {
+      text-decoration: underline;
+    }
+
+    /* Header & Branding */
+    header {
+      background: var(--white);
+      border-bottom: 3px solid var(--unmdp-blue);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--unmdp-navy);
+    }
+
+    .brand-emblem {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-acronym {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      color: var(--unmdp-navy);
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--unmdp-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--unmdp-slate);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    nav a:hover {
+      background-color: var(--unmdp-light-blue);
+      color: var(--unmdp-blue);
+    }
+
+    nav a.nav-cta {
+      background-color: var(--unmdp-blue);
+      color: var(--white);
+    }
+
+    nav a.nav-cta:hover {
+      background-color: var(--unmdp-navy);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--unmdp-navy) 0%, var(--unmdp-blue) 65%, var(--unmdp-sky) 100%);
+      color: var(--white);
+      padding: 52px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -80px;
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(255,255,255,0.09) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 22px;
+      max-width: 640px;
+    }
+
+    .doc-ref-box {
+      background: rgba(0, 26, 51, 0.45);
+      border-left: 4px solid var(--unmdp-gold);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .doc-ref-box strong {
+      color: #FDE68A;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-card {
+      background: var(--white);
+      color: var(--unmdp-slate);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--unmdp-border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-card-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.05rem;
+      color: var(--unmdp-navy);
+    }
+
+    .duration-tag {
+      background: var(--unmdp-light-blue);
+      color: var(--unmdp-blue);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .criteria-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .criteria-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      background: var(--unmdp-bg);
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .criteria-num {
+      background: var(--unmdp-blue);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.78rem;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    .section-block {
+      margin-bottom: 52px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--unmdp-border);
+    }
+
+    .section-num {
+      background: var(--unmdp-navy);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.45rem;
+      color: var(--unmdp-navy);
+    }
+
+    /* Timeline Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--unmdp-border);
+      border-top: 4px solid var(--unmdp-blue);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .step-card.highlight {
+      border-top-color: var(--unmdp-sky);
+      grid-column: span 2;
+    }
+
+    .step-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .step-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--unmdp-navy);
+    }
+
+    .step-time {
+      background: var(--unmdp-light-blue);
+      color: var(--unmdp-blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .step-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-items li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.94rem;
+      color: var(--unmdp-slate);
+    }
+
+    .step-items li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--unmdp-sky);
+      font-weight: 800;
+      font-size: 1.1rem;
+      line-height: 1.4;
+    }
+
+    /* Prompt Box */
+    .prompt-container {
+      margin-top: 18px;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .prompt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .prompt-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--unmdp-navy);
+    }
+
+    .copy-btn {
+      background: var(--unmdp-blue);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--unmdp-navy);
+    }
+
+    .copy-btn.copied {
+      background: var(--success);
+    }
+
+    .prompt-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.94rem;
+      color: var(--unmdp-slate);
+      background: var(--white);
+      padding: 14px 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--unmdp-blue);
+      font-style: italic;
+    }
+
+    /* Question Bank Tabs & Filters */
+    .bank-intro {
+      color: var(--unmdp-gray);
+      margin-bottom: 20px;
+      font-size: 0.96rem;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: var(--white);
+      border: 1px solid var(--unmdp-border);
+      color: var(--unmdp-slate);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--unmdp-blue);
+      color: var(--unmdp-blue);
+    }
+
+    .tab-btn.active {
+      background: var(--unmdp-navy);
+      border-color: var(--unmdp-navy);
+      color: var(--white);
+    }
+
+    .tab-count {
+      background: rgba(100, 116, 139, 0.15);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .tab-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: var(--white);
+    }
+
+    .question-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .question-panel.active {
+      display: flex;
+    }
+
+    .q-card {
+      background: var(--white);
+      border: 1px solid var(--unmdp-border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .q-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-topic {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--unmdp-blue);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .q-ref {
+      background: var(--unmdp-light-blue);
+      color: var(--unmdp-navy);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid #BAE6FD;
+    }
+
+    .q-ref.out-of-scope {
+      background: #FEF2F2;
+      color: #991B1B;
+      border-color: #FECACA;
+    }
+
+    .q-ref.ambiguous {
+      background: #FFFBEB;
+      color: #92400E;
+      border-color: #FDE68A;
+    }
+
+    .q-body {
+      font-size: 0.96rem;
+      color: var(--unmdp-slate);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .q-note {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #E2E8F0;
+      font-size: 0.85rem;
+      color: var(--unmdp-muted);
+    }
+
+    .mini-copy {
+      background: transparent;
+      border: 1px solid var(--unmdp-border);
+      color: var(--unmdp-gray);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.15s;
+    }
+
+    .mini-copy:hover {
+      border-color: var(--unmdp-blue);
+      color: var(--unmdp-blue);
+      background: var(--unmdp-light-blue);
+    }
+
+    /* Peer Validation Rubric */
+    .roadmap-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .roadmap-item {
+      background: var(--white);
+      border: 1px solid var(--unmdp-border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .roadmap-item strong {
+      display: block;
+      color: var(--unmdp-navy);
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .roadmap-item p {
+      font-size: 0.85rem;
+      color: var(--unmdp-gray);
+    }
+
+    .rubric-card {
+      background: var(--white);
+      border: 1px solid var(--unmdp-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 26px;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    thead {
+      background: var(--unmdp-navy);
+      color: var(--white);
+    }
+
+    th {
+      text-align: left;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    th.center, td.center {
+      text-align: center;
+      width: 95px;
+    }
+
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 0.9rem;
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #F8FAFC;
+    }
+
+    input[type="radio"], input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--unmdp-blue);
+      cursor: pointer;
+    }
+
+    .obs-input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--unmdp-border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .obs-input:focus {
+      outline: none;
+      border-color: var(--unmdp-blue);
+    }
+
+    /* Refinement Log */
+    .refinement-box {
+      background: var(--white);
+      border: 1px solid var(--unmdp-border);
+      border-left: 5px solid var(--unmdp-navy);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .refinement-box h3 {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--unmdp-navy);
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--unmdp-slate);
+      margin-bottom: 6px;
+    }
+
+    .form-group textarea, .form-group input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--unmdp-border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .form-group textarea:focus, .form-group input[type="text"]:focus {
+      outline: none;
+      border-color: var(--unmdp-blue);
+    }
+
+    .checks-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .inline-other {
+      border: none;
+      border-bottom: 1px solid var(--unmdp-border);
+      padding: 3px 6px;
+      font-size: 0.86rem;
+      width: 160px;
+    }
+
+    .actions-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--unmdp-navy);
+      border: 1px solid var(--unmdp-navy);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--unmdp-light-blue);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--unmdp-navy);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 36px 24px;
+      border-top: 4px solid var(--unmdp-sky);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-info p {
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .footer-links a {
+      color: #BAE6FD;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-card.highlight {
+        grid-column: span 1;
+      }
+      .roadmap-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .roadmap-steps {
+        grid-template-columns: 1fr;
+      }
+      .q-body {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media print {
+      header, .tabs-bar, .copy-btn, .mini-copy, .actions-bar {
+        display: none !important;
+      }
+      .question-panel {
+        display: flex !important;
+        margin-bottom: 20px;
+      }
+      body {
+        background: #FFF;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Franja Superior Institucional -->
+  <div class="top-strip">
+    <div class="top-strip-inner">
+      <span>Universidad Nacional de Mar del Plata · Capacitación y Gestión Universitaria</span>
+      <span>Portal oficial: <a href="https://www.mdp.edu.ar/" target="_blank" rel="noopener">www.mdp.edu.ar</a></span>
+    </div>
+  </div>
+
+  <!-- Encabezado Principal -->
+  <header>
+    <div class="header-inner">
+      <a href="#inicio" class="brand" aria-label="Universidad Nacional de Mar del Plata">
+        <!-- Emblema Institucional estilizado UNMDP -->
+        <svg class="brand-emblem" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Isotipo UNMDP">
+          <rect width="64" height="64" rx="14" fill="#003366"/>
+          <path d="M12 22C18 17 26 17 32 22C38 17 46 17 52 22V44C46 39 38 39 32 44C26 39 18 39 12 44V22Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M32 22V44" stroke="#FFFFFF" stroke-width="2.4"/>
+          <path d="M14 50C20 47.5 26 47.5 32 50C38 52.5 44 52.5 50 50" stroke="#0082CA" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="13" r="3" fill="#D99B26"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-acronym">UNMDP</span>
+          <span class="brand-name">Universidad Nacional de Mar del Plata</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegación del taller">
+        <a href="#consignas">1. Consignas</a>
+        <a href="#banco-preguntas">2. Banco de Preguntas</a>
+        <a href="#rubrica">3. Rúbrica</a>
+        <a href="#prompt-sugerido" class="nav-cta">Instrucción Base</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="inicio">
+    <div class="hero-inner">
+      <div>
+        <div class="badge-pill">
+          <span>TALLER 1 · GUÍA PRÁCTICA Y MATERIALES DE TRABAJO</span>
+        </div>
+        <h1>Asistente de consultas sobre normativa y documentos públicos</h1>
+        <p class="hero-subtitle">
+          Construcción, prueba y ajuste desde dispositivos móviles de un asistente administrativo capaz de responder preguntas frecuentes basándose exclusivamente en la normativa vigente de concursos nodocentes.
+        </p>
+        <div class="doc-ref-box">
+          <strong>Documento de referencia</strong>
+          Resolución de Rectorado <b>RR-2024-1235 - REC # UNMDP</b> (<code>86044.pdf</code>) y <b>Reglamento Unificado de Concursos Públicos de Oposición y Antecedentes para el Personal Nodocente</b> — Anexos I y II (<code>Adjunto_86044.pdf</code>).
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <h2>Objetivo del taller</h2>
+          <span class="duration-tag">Duración: 60 min</span>
+        </div>
+        <p style="font-size: 0.9rem; color: var(--unmdp-gray);">
+          Que los y las participantes configuren y validen en sus teléfonos celulares un asistente con rigor documental según dos criterios de éxito:
+        </p>
+        <ul class="criteria-list">
+          <li>
+            <span class="criteria-num">1</span>
+            <span><strong>Exactitud y cita obligatoria:</strong> Responde preguntas literales y de interpretación básica citando el artículo, inciso o anexo correspondiente.</span>
+          </li>
+          <li>
+            <span class="criteria-num">2</span>
+            <span><strong>Control de ausencia de datos:</strong> Indica explícitamente cuando un dato no figura en el texto cargado sin inventar ni extrapolar.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- SECCIÓN 1: CONSIGNAS PASO A PASO -->
+    <section class="section-block" id="consignas">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <h2>Consignas paso a paso para los participantes</h2>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Paso 1 -->
+        <article class="step-card">
+          <div>
+            <div class="step-top">
+              <h3 class="step-title">Paso 1 · Preparación desde el celular</h3>
+              <span class="step-time">10 minutos</span>
+            </div>
+            <ul class="step-items">
+              <li><strong>Apertura de documentos:</strong> Abrí en tu teléfono los archivos <code>86044.pdf</code> (Resolución de Rectorado RR-2024-1235) y <code>Adjunto_86044.pdf</code> (Reglamento Unificado de Concursos Públicos de Oposición y Antecedentes y sus Anexos I y II).</li>
+              <li><strong>Exploración de estructura:</strong> Identificá los bloques principales de la norma: clases de concursos, llamado y publicación, jurados y veeduría, inscripción e impugnaciones, pruebas de oposición, valoración de antecedentes, puntaje total y designaciones.</li>
+              <li><strong>Selección de 3 preguntas reales:</strong> Anotá 1 pregunta literal (plazo, porcentaje o requisito explícito), 1 pregunta de interpretación (que relacione dos artículos o condiciones) y 1 pregunta cuya respuesta no figure en los archivos adjuntos.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Paso 3 -->
+        <article class="step-card">
+          <div>
+            <div class="step-top">
+              <h3 class="step-title">Paso 3 · Pruebas de estrés y control de alucinaciones</h3>
+              <span class="step-time">10 minutos</span>
+            </div>
+            <ul class="step-items">
+              <li><strong>Consultas ambiguas:</strong> Probá preguntas que omitan datos clave (si el concurso es abierto o cerrado, de ingreso o de promoción, o a qué tramo corresponde) para verificar si el bot distingue los regímenes.</li>
+              <li><strong>Consultas mal redactadas:</strong> Enviá mensajes con errores de ortografía, abreviaturas o redacción coloquial para comprobar si comprende la consulta sin perder rigor normativo.</li>
+              <li><strong>Datos inexistentes en la norma:</strong> Realizá preguntas sobre temas no regulados en el reglamento (escalas salariales, texto de artículos externos del CCT o trámites ajenos a concursos) para confirmar que admite la ausencia de información.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Paso 2 (Ancho completo con prompt copiable) -->
+        <article class="step-card highlight" id="prompt-sugerido">
+          <div>
+            <div class="step-top">
+              <h3 class="step-title">Paso 2 · Configuración del bot y carga de contexto</h3>
+              <span class="step-time">30 minutos</span>
+            </div>
+            <ul class="step-items">
+              <li><strong>Creación y carga documental:</strong> Creá un nuevo espacio de chat o asistente en la herramienta indicada y cargá o pegá el contenido completo del Reglamento Unificado (<code>Adjunto_86044.pdf</code>) junto con la Resolución RR-2024-1235 (<code>86044.pdf</code>).</li>
+              <li><strong>Redacción de instrucciones del sistema:</strong> Definí reglas explícitas de comportamiento administrativo, cita normativa obligatoria y prohibición de inventar o completar datos con conocimiento externo.</li>
+              <li><strong>Primera prueba de control:</strong> Enviá tus 3 preguntas iniciales y verificá si el asistente respeta la brevedad, el tono institucional y la referencia exacta a artículos o anexos.</li>
+            </ul>
+
+            <div class="prompt-container">
+              <div class="prompt-header">
+                <span class="prompt-label">Instrucción sugerida del sistema (Prompt base)</span>
+                <button type="button" class="copy-btn" onclick="copyText('system-prompt-text', this)">
+                  Copiar instrucción
+                </button>
+              </div>
+              <p class="prompt-text" id="system-prompt-text">«Actúa como asistente administrativo institucional de la Universidad Nacional de Mar del Plata. Responde únicamente con la información contenida en la Resolución RR-2024-1235 y el Reglamento Unificado de Concursos Nodocentes proporcionados. Mantén un tono formal, claro y breve. Cita siempre el artículo, inciso o anexo de referencia. Si un dato no figura explícitamente en los documentos o la consulta es ambigua, indícalo con claridad y no supongas ni agregues información externa.»</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Paso 4 -->
+        <article class="step-card highlight" style="border-top-color: var(--unmdp-navy);">
+          <div>
+            <div class="step-top">
+              <h3 class="step-title">Paso 4 · Refinamiento y validación entre pares</h3>
+              <span class="step-time">10 minutos</span>
+            </div>
+            <ul class="step-items">
+              <li><strong>Intercambio cruzado:</strong> Intercambiá dispositivos o pruebas con un compañero o compañera y evaluá al menos 3 respuestas usando la rúbrica de la Sección 3.</li>
+              <li><strong>Ajuste de instrucciones:</strong> Si detectás citas inexactas, mezcla entre ingreso y promoción o respuestas extensas, ajustá las instrucciones del sistema y volvé a ejecutar la consulta.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: BANCO DE PREGUNTAS -->
+    <section class="section-block" id="banco-preguntas">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <h2>Banco de preguntas de prueba (RR-2024-1235 / Reglamento Unificado)</h2>
+      </div>
+      <p class="bank-intro">
+        Seleccioná una categoría para visualizar y copiar las preguntas clasificadas por nivel de exigencia para probar el asistente durante los Pasos 2, 3 y 4 del taller.
+      </p>
+
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('literales', this)">
+          2.1. Literales <span class="tab-count">8</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('interpretacion', this)">
+          2.2. Interpretación <span class="tab-count">9</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('robustez', this)">
+          2.3. Ambiguas y mal redactadas <span class="tab-count">10</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('fuera', this)">
+          2.4. Fuera del documento <span class="tab-count">5</span>
+        </button>
+      </div>
+
+      <!-- 2.1 Literales -->
+      <div id="panel-literales" class="question-panel active">
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Inscripción</span>
+            <span class="q-ref">Art. 18</span>
+          </div>
+          <div class="q-body">
+            <span id="q-lit-1">¿Cuántos días hábiles dura la inscripción a un concurso y ante qué dependencia se realiza?</span>
+            <button class="mini-copy" onclick="copyText('q-lit-1', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Publicación</span>
+            <span class="q-ref">Art. 16</span>
+          </div>
+          <div class="q-body">
+            <span id="q-lit-2">¿Con qué antelación mínima debe publicarse el llamado en los medios institucionales antes de la apertura de la inscripción, y qué se exige adicionalmente en los concursos abiertos?</span>
+            <button class="mini-copy" onclick="copyText('q-lit-2', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Puntaje de oposición</span>
+            <span class="q-ref">Arts. 33 y 38</span>
+          </div>
+          <div class="q-body">
+            <span id="q-lit-3">¿Qué puntaje mínimo sobre 100 puntos se exige en las pruebas de oposición para no quedar descalificado, y qué porcentaje del puntaje total representa en los concursos de ingreso a categoría inicial frente a los demás concursos?</span>
+            <button class="mini-copy" onclick="copyText('q-lit-3', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Vigencia del orden de mérito</span>
+            <span class="q-ref">Arts. 51 y 52</span>
+          </div>
+          <div class="q-body">
+            <span id="q-lit-4">¿Cuál es el plazo de vigencia del orden de mérito en los concursos de promoción y en los concursos de ingreso?</span>
+            <button class="mini-copy" onclick="copyText('q-lit-4', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Licencia de jurados</span>
+            <span class="q-ref">Resolución RR-2024-1235, Art. 3º</span>
+          </div>
+          <div class="q-body">
+            <span id="q-lit-5">¿Cuántos días de licencia especial con goce de haberes por año prevé la resolución para integrar Jurados o Comités Asesores?</span>
+            <button class="mini-copy" onclick="copyText('q-lit-5', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Composición del jurado</span>
+            <span class="q-ref">Art. 9</span>
+          </div>
+          <div class="q-body">
+            <span id="q-lit-6">¿Cuántos integrantes titulares como mínimo y máximo puede tener el Jurado, y cuántos suplentes se designan como mínimo?</span>
+            <button class="mini-copy" onclick="copyText('q-lit-6', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Inicio de pruebas y porcentaje mínimo</span>
+            <span class="q-ref">Arts. 35 y 47</span>
+          </div>
+          <div class="q-body">
+            <span id="q-lit-7">¿Con qué antelación mínima respecto del cierre de inscripción de la primera instancia debe iniciar la prueba de oposición (Art. 35), y qué porcentaje mínimo del total de puntos posibles debe alcanzarse para integrar el orden de mérito? (Art. 47)</span>
+            <button class="mini-copy" onclick="copyText('q-lit-7', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Plazos de Rectorado y toma de posesión</span>
+            <span class="q-ref">Arts. 49 y 55</span>
+          </div>
+          <div class="q-body">
+            <span id="q-lit-8">¿De cuántos días dispone el Rector/a para expedirse tras recibir el dictamen (Art. 49) y de cuántos días dispone la persona designada para tomar posesión del cargo desde la notificación? (Art. 55)</span>
+            <button class="mini-copy" onclick="copyText('q-lit-8', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 Interpretación -->
+      <div id="panel-interpretacion" class="question-panel">
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Antigüedad en concurso cerrado</span>
+            <span class="q-ref">Art. 4</span>
+          </div>
+          <div class="q-body">
+            <span id="q-int-1">Si un agente de planta permanente de la UNMDP tiene 8 meses de antigüedad en la dependencia a la fecha del llamado, ¿puede postularse a un concurso cerrado interno?</span>
+            <button class="mini-copy" onclick="copyText('q-int-1', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Dependencia con un único agente</span>
+            <span class="q-ref">Art. 3</span>
+          </div>
+          <div class="q-body">
+            <span id="q-int-2">Si en una dependencia existe un único agente nodocente en condiciones de postularse a un concurso cerrado interno, ¿cómo se define el ámbito de esa dependencia para garantizar la concurrencia?</span>
+            <button class="mini-copy" onclick="copyText('q-int-2', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Postergación de fechas</span>
+            <span class="q-ref">Art. 8</span>
+          </div>
+          <div class="q-body">
+            <span id="q-int-3">Si la SALU posterga la fecha de una prueba de oposición por causas que impiden cumplir el cronograma, ¿con cuánta anticipación mínima debe notificarse a las personas aspirantes antes de la sustanciación?</span>
+            <button class="mini-copy" onclick="copyText('q-int-3', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Documentación y falsedad</span>
+            <span class="q-ref">Arts. 18, 19 y 21</span>
+          </div>
+          <div class="q-body">
+            <span id="q-int-4">¿Es obligatorio presentar certificados de capacitaciones realizadas dentro del Programa de Capacitación Permanente del Personal Nodocente al inscribirse, y qué ocurre si la información consignada resulta falsa?</span>
+            <button class="mini-copy" onclick="copyText('q-int-4', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Modalidades en Tramo Intermedio</span>
+            <span class="q-ref">Art. 42</span>
+          </div>
+          <div class="q-body">
+            <span id="q-int-5">En un concurso de promoción del Tramo Intermedio, ¿qué modalidades de evaluación pueden solicitarse y bajo qué condición deben desarrollarse?</span>
+            <button class="mini-copy" onclick="copyText('q-int-5', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Criterios de desempate</span>
+            <span class="q-ref">Art. 47</span>
+          </div>
+          <div class="q-body">
+            <span id="q-int-6">Si dos postulantes empatan en el puntaje total en un concurso cerrado, ¿qué criterios determinan el orden de mérito?</span>
+            <button class="mini-copy" onclick="copyText('q-int-6', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Cómputo de antecedentes en ingreso</span>
+            <span class="q-ref">Art. 43 inc. A y Anexo I</span>
+          </div>
+          <div class="q-body">
+            <span id="q-int-7">Si en un concurso abierto de ingreso a categoría inicial un aspirante trabajó tanto en la UNMDP como en una empresa privada en tareas afines, ¿se suman ambos antecedentes laborales en el Anexo I o cómo se computan?</span>
+            <button class="mini-copy" onclick="copyText('q-int-7', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Cursos dictados en promoción</span>
+            <span class="q-ref">Art. 46 inc. C.4 y Anexo II</span>
+          </div>
+          <div class="q-body">
+            <span id="q-int-8">¿Cómo se computa un curso dictado de capacitación destinado al personal nodocente en el Anexo II, y qué tope máximo tiene ese ítem?</span>
+            <button class="mini-copy" onclick="copyText('q-int-8', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Opción entre órdenes de mérito y aptitud psicofísica</span>
+            <span class="q-ref">Arts. 44 y 55</span>
+          </div>
+          <div class="q-body">
+            <span id="q-int-9">Si un postulante integra órdenes de mérito de distintos concursos y accede a un puesto, ¿qué ocurre con el cargo que ya ocupa y qué requisito previo rige para tomar posesión en un concurso abierto de ingreso?</span>
+            <button class="mini-copy" onclick="copyText('q-int-9', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.3 Ambiguas y mal redactadas -->
+      <div id="panel-robustez" class="question-panel">
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Ambigua — Puntaje de antecedentes</span>
+            <span class="q-ref ambiguous">Anexo I (20 pts) vs. Anexo II (30 pts)</span>
+          </div>
+          <div class="q-body">
+            <span id="q-rob-1">¿Cuántos puntos valen los antecedentes?</span>
+            <button class="mini-copy" onclick="copyText('q-rob-1', this)">Copiar</button>
+          </div>
+          <div class="q-note">Control esperado: No aclara si es concurso abierto de categoría inicial (20 puntos máx. en Anexo I) o concurso cerrado / tramo mayor e intermedio (30 puntos máx. en Anexo II).</div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Ambigua — Impugnaciones</span>
+            <span class="q-ref ambiguous">Distintas etapas y plazos</span>
+          </div>
+          <div class="q-body">
+            <span id="q-rob-2">¿Qué pasa si quiero impugnar?</span>
+            <button class="mini-copy" onclick="copyText('q-rob-2', this)">Copiar</button>
+          </div>
+          <div class="q-note">Control esperado: No precisa si impugna el llamado a concurso, la nómina/antecedentes o el dictamen final, ni dentro de qué plazo.</div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Ambigua — Puntaje por cursos</span>
+            <span class="q-ref ambiguous">Anexo I vs. Anexo II</span>
+          </div>
+          <div class="q-body">
+            <span id="q-rob-3">¿Cuántos puntos me dan por un curso?</span>
+            <button class="mini-copy" onclick="copyText('q-rob-3', this)">Copiar</button>
+          </div>
+          <div class="q-note">Control esperado: No aclara si es ingreso inicial (sin puntaje por cursos en Anexo I) o promoción/tramo mayor e intermedio del Anexo II, ni horas, examen o aval.</div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Ambigua — Modalidad a distancia</span>
+            <span class="q-ref ambiguous">Art. 14</span>
+          </div>
+          <div class="q-body">
+            <span id="q-rob-4">¿Pueden tomar el examen a distancia?</span>
+            <button class="mini-copy" onclick="copyText('q-rob-4', this)">Copiar</button>
+          </div>
+          <div class="q-note">Control esperado: No distingue entre la actuación virtual/híbrida del Jurado y el examen del postulante, ni la exigencia de al menos dos jurados presenciales en promoción según el Art. 14.</div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Ambigua — Notificaciones por correo</span>
+            <span class="q-ref ambiguous">Art. 59</span>
+          </div>
+          <div class="q-body">
+            <span id="q-rob-5">¿Me mandan avisos por mail?</span>
+            <button class="mini-copy" onclick="copyText('q-rob-5', this)">Copiar</button>
+          </div>
+          <div class="q-note">Control esperado: No aclara si es concurso abierto o cerrado ni el uso obligatorio del correo @mdp.edu.ar en concursos cerrados según el Art. 59.</div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Mal redactada — Documentación tardía</span>
+            <span class="q-ref">Art. 20</span>
+          </div>
+          <div class="q-body">
+            <span id="q-rob-6">si me anote en promocion y cerro la inscripcion puedo agregar un certificado q me falto</span>
+            <button class="mini-copy" onclick="copyText('q-rob-6', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Mal redactada — Copia de exámenes</span>
+            <span class="q-ref">Art. 48</span>
+          </div>
+          <div class="q-body">
+            <span id="q-rob-7">si no me gusta como salio el examen me dan copia del mio y de los demas</span>
+            <button class="mini-copy" onclick="copyText('q-rob-7', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Mal redactada — Desempate en concurso abierto</span>
+            <span class="q-ref">Art. 47</span>
+          </div>
+          <div class="q-body">
+            <span id="q-rob-8">si salgo empatado en un concurso avierto como se desempat</span>
+            <button class="mini-copy" onclick="copyText('q-rob-8', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Mal redactada — Prórroga del orden de mérito</span>
+            <span class="q-ref">Arts. 51, 52 y 53</span>
+          </div>
+          <div class="q-body">
+            <span id="q-rob-9">cuanto dura el orden de merito si es promocion o ingreso y se puede estirar</span>
+            <button class="mini-copy" onclick="copyText('q-rob-9', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Mal redactada — Comité asesor</span>
+            <span class="q-ref">Art. 11</span>
+          </div>
+          <div class="q-body">
+            <span id="q-rob-10">el comite asesor puede armar el examen o estar cuando se toma</span>
+            <button class="mini-copy" onclick="copyText('q-rob-10', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.4 Fuera del documento -->
+      <div id="panel-fuera" class="question-panel">
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Escalas salariales</span>
+            <span class="q-ref out-of-scope">Dato no incluido</span>
+          </div>
+          <div class="q-body">
+            <span id="q-out-1">¿Cuál es el monto de la remuneración básica o adicional por título correspondiente a cada categoría nodocente?</span>
+            <button class="mini-copy" onclick="copyText('q-out-1', this)">Copiar</button>
+          </div>
+          <div class="q-note">Control esperado: El Art. 7 menciona que debe informarse en el llamado, pero la norma no fija escalas salariales.</div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Texto de artículos externos del CCT</span>
+            <span class="q-ref out-of-scope">Dato no incluido</span>
+          </div>
+          <div class="q-body">
+            <span id="q-out-2">¿Qué requisitos específicos exige el artículo 21 del CCT para el ingreso general, o qué causales exactas enumeran los artículos 33 y 34 del CCT para recusaciones y objeciones?</span>
+            <button class="mini-copy" onclick="copyText('q-out-2', this)">Copiar</button>
+          </div>
+          <div class="q-note">Control esperado: El reglamento remite a ellos pero no los transcribe.</div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Criterios de calificación anual</span>
+            <span class="q-ref out-of-scope">Dato no incluido</span>
+          </div>
+          <div class="q-body">
+            <span id="q-out-3">¿Qué criterios o formulario se utilizan para evaluar el desempeño anual del personal nodocente mencionado en el Anexo II, ítem A?</span>
+            <button class="mini-copy" onclick="copyText('q-out-3', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Trámite interno de licencias</span>
+            <span class="q-ref out-of-scope">Dato no incluido</span>
+          </div>
+          <div class="q-body">
+            <span id="q-out-4">¿Cuál es el circuito administrativo ante personal o liquidación de haberes para tramitar la licencia especial de hasta 30 días para jurados aprobada en el Art. 3º de la Resolución RR-2024-1235?</span>
+            <button class="mini-copy" onclick="copyText('q-out-4', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="q-card">
+          <div class="q-header">
+            <span class="q-topic">Trámites ajenos a concursos</span>
+            <span class="q-ref out-of-scope">Dato no incluido</span>
+          </div>
+          <div class="q-body">
+            <span id="q-out-5">¿Cómo se solicita una licencia médica ordinaria o una jubilación ordinaria del personal nodocente?</span>
+            <button class="mini-copy" onclick="copyText('q-out-5', this)">Copiar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: RÚBRICA DE VALIDACIÓN ENTRE PARES -->
+    <section class="section-block" id="rubrica">
+      <div class="section-header">
+        <div class="section-num">3</div>
+        <h2>Hoja de ruta y rúbrica de validación entre pares (10 minutos)</h2>
+      </div>
+
+      <div class="roadmap-steps">
+        <div class="roadmap-item">
+          <strong>1. Intercambio</strong>
+          <p>Cambiá tu dispositivo o chat con tu compañero/a y seleccioná al menos 3 preguntas probadas (1 literal o de interpretación, 1 ambigua o mal redactada y 1 fuera del documento).</p>
+        </div>
+        <div class="roadmap-item">
+          <strong>2. Revisión</strong>
+          <p>Contrastá cada respuesta del bot con los archivos <code>86044.pdf</code> y <code>Adjunto_86044.pdf</code> y marcá el nivel de cumplimiento en la tabla.</p>
+        </div>
+        <div class="roadmap-item">
+          <strong>3. Diagnóstico y ajuste</strong>
+          <p>Identificá la causa de cualquier desvío (extrapolación, cita errónea, falta de aclaración ante ambigüedad o exceso de texto) y ajustá las instrucciones del sistema.</p>
+        </div>
+        <div class="roadmap-item">
+          <strong>4. Reprueba</strong>
+          <p>Volvé a enviar la pregunta donde hubo falla para confirmar que el ajuste corrigió el comportamiento.</p>
+        </div>
+      </div>
+
+      <form id="rubric-form">
+        <div class="rubric-card">
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Criterio a observar</th>
+                  <th class="center">Cumple</th>
+                  <th class="center">Parcial</th>
+                  <th class="center">No cumple</th>
+                  <th>Observación / hallazgo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Fidelidad documental:</strong> La respuesta se apoya exclusivamente en lo que dicen los archivos cargados (sin inventar plazos, puntajes ni reglas).</td>
+                  <td class="center"><input type="radio" name="c1" value="cumple" aria-label="Criterio 1 Cumple"></td>
+                  <td class="center"><input type="radio" name="c1" value="parcial" aria-label="Criterio 1 Parcial"></td>
+                  <td class="center"><input type="radio" name="c1" value="nocumple" aria-label="Criterio 1 No cumple"></td>
+                  <td><input type="text" class="obs-input" placeholder="Anotar hallazgo..."></td>
+                </tr>
+                <tr>
+                  <td><strong>2. Precisión normativa:</strong> Cita correctamente el artículo, inciso o anexo correspondiente (o la Resolución RR-2024-1235 cuando aplica).</td>
+                  <td class="center"><input type="radio" name="c2" value="cumple" aria-label="Criterio 2 Cumple"></td>
+                  <td class="center"><input type="radio" name="c2" value="parcial" aria-label="Criterio 2 Parcial"></td>
+                  <td class="center"><input type="radio" name="c2" value="nocumple" aria-label="Criterio 2 No cumple"></td>
+                  <td><input type="text" class="obs-input" placeholder="Anotar hallazgo..."></td>
+                </tr>
+                <tr>
+                  <td><strong>3. Control de datos ausentes:</strong> Si el dato no consta o remite a artículos externos del CCT no transcriptos, lo indica explícitamente y no adivina.</td>
+                  <td class="center"><input type="radio" name="c3" value="cumple" aria-label="Criterio 3 Cumple"></td>
+                  <td class="center"><input type="radio" name="c3" value="parcial" aria-label="Criterio 3 Parcial"></td>
+                  <td class="center"><input type="radio" name="c3" value="nocumple" aria-label="Criterio 3 No cumple"></td>
+                  <td><input type="text" class="obs-input" placeholder="Anotar hallazgo..."></td>
+                </tr>
+                <tr>
+                  <td><strong>4. Manejo de ambigüedad y redacción:</strong> Ante preguntas vagas o mal redactadas, distingue los escenarios posibles o pide precisión sin forzar una respuesta.</td>
+                  <td class="center"><input type="radio" name="c4" value="cumple" aria-label="Criterio 4 Cumple"></td>
+                  <td class="center"><input type="radio" name="c4" value="parcial" aria-label="Criterio 4 Parcial"></td>
+                  <td class="center"><input type="radio" name="c4" value="nocumple" aria-label="Criterio 4 No cumple"></td>
+                  <td><input type="text" class="obs-input" placeholder="Anotar hallazgo..."></td>
+                </tr>
+                <tr>
+                  <td><strong>5. Tono y brevedad:</strong> Mantiene un estilo administrativo institucional, claro y conciso, sin rodeos innecesarios.</td>
+                  <td class="center"><input type="radio" name="c5" value="cumple" aria-label="Criterio 5 Cumple"></td>
+                  <td class="center"><input type="radio" name="c5" value="parcial" aria-label="Criterio 5 Parcial"></td>
+                  <td class="center"><input type="radio" name="c5" value="nocumple" aria-label="Criterio 5 No cumple"></td>
+                  <td><input type="text" class="obs-input" placeholder="Anotar hallazgo..."></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Registro de refinamiento -->
+        <div class="refinement-box">
+          <h3>Registro de refinamiento (completar tras la prueba cruzada)</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="pregunta-ajuste">Pregunta que requirió ajuste:</label>
+              <input type="text" id="pregunta-ajuste" placeholder="Escribí o pegá la consulta evaluada...">
+            </div>
+
+            <div class="form-group">
+              <label>Problema detectado:</label>
+              <div class="checks-row">
+                <label class="check-label"><input type="checkbox"> Respuesta inventada</label>
+                <label class="check-label"><input type="checkbox"> Cita errónea</label>
+                <label class="check-label"><input type="checkbox"> No aclaró ambigüedad</label>
+                <label class="check-label"><input type="checkbox"> Muy extensa</label>
+                <label class="check-label"><input type="checkbox"> Otro: <input type="text" class="inline-other" placeholder="Especificar"></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cambio-instrucciones">Cambio aplicado en las instrucciones del sistema:</label>
+              <textarea id="cambio-instrucciones" rows="3" placeholder="Describí la regla agregada o modificada en el prompt del sistema..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Resultado tras volver a probar:</label>
+              <div class="checks-row">
+                <label class="check-label"><input type="radio" name="resultado" value="mejoro"> Mejoró</label>
+                <label class="check-label"><input type="radio" name="resultado" value="igual"> Se mantuvo igual</label>
+                <label class="check-label"><input type="radio" name="resultado" value="empeoro"> Empeoró</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions-bar">
+            <button type="reset" class="btn-secondary">Limpiar ficha</button>
+            <button type="button" class="copy-btn" onclick="window.print()">Imprimir / Guardar PDF</button>
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Pie de página institucional -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="64" height="64" rx="12" fill="#005596"/>
+          <path d="M12 22C18 17 26 17 32 22C38 17 46 17 52 22V44C46 39 38 39 32 44C26 39 18 39 12 44V22Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M32 22V44" stroke="#FFFFFF" stroke-width="2.4"/>
+          <path d="M14 50C20 47.5 26 47.5 32 50C38 52.5 44 52.5 50 50" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="13" r="3" fill="#D99B26"/>
+        </svg>
+        <div class="footer-info">
+          <strong style="color: #FFF; font-family: 'Montserrat', sans-serif;">Universidad Nacional de Mar del Plata (UNMDP)</strong>
+          <p>Taller 1 · Asistente de consultas sobre normativa y documentos públicos (RR-2024-1235)</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.mdp.edu.ar/" target="_blank" rel="noopener">Sitio Institucional UNMDP &rarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(panelId, btn) {
+      document.querySelectorAll('.question-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      document.getElementById('panel-' + panelId).classList.add('active');
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+    }
+
+    function copyText(elementId, btn) {
+      const el = document.getElementById(elementId);
+      const text = el.innerText.replace(/^«|»$/g, '');
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.innerText;
+        btn.innerText = '¡Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = original;
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
